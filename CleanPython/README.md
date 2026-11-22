@@ -7,6 +7,7 @@ The codes presented were tested on version 3.12.3.
 
 - [Module 1: Introduction](/CleanPython/m01_code_formatting/README.md): Intro to code formatting, rules and tools for a better Python code.
 - [Module 2: Pythonic Code](/CleanPython/m02_pythonic_code/README.md): Presents the usage of magic methods in Python, tips and tricks on implementing custom types, and deepen on iterable, containers and indexes.
+- [Module 3: General Traits of Good Code](/CleanPython/m03_general_traits/README.md): Design by Contract, defensive programming and error handling (partially covered).
 
 ## Disclaimer
 

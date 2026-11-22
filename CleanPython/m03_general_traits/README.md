@@ -18,7 +18,7 @@ This is why we can implement **DbC** (Design by Contract) which refers to parts 
 
 - **Side-effects:** Include documentation on effect that may affect your code.
 
-And this is hwo the contract is generated, with the objective in mind that if a error occurs, it is related with the preconditions or postconditions to ease the correction process. What does this mean? If a precondition fails, it is an error on the client. However, if the postcondition fails, the error is in the routine, class or supplier.
+And this is how the contract is generated, with the objective in mind that if a error occurs, it is related with the preconditions or postconditions to ease the correction process. What does this mean? If a precondition fails, it is an error on the client. However, if the postcondition fails, the error is in the routine, class or supplier.
 
 One comment, it is supposed that preconditions imply checking parts to avoid problems because running something before checking it would be inconvenient.
 
@@ -84,7 +84,7 @@ The idea is to gracefully respond to expected error in an attempt to either cont
 - **Value Substitution:** When you make a substitution of a forbidden/conflicting value to a more proper one which can be a default, a well-known case, a sentinel value or a approximate approach but it must be carefully considered to avoid higher risks, so the option becomes a selection based on robustness and correctness.
 
     ~~~Python
-    def get_info(port=1991)
+    def get_info(port=1991):
         info = log(port)
         return info.compressed()
     ~~~
@@ -115,15 +115,15 @@ The idea is to gracefully respond to expected error in an attempt to either cont
 
     The first case is wrong, as it calls an exception out of context (the file can be checked before or the file reader already implements that logic). While the second case is correct as its allow the propagation of the situation.
 
-    - **Do not expose tracebacks:** For security, avoid telling the problem as other can take advantage of it. But do not get it wrong, you will need the full log message to understand how to solve the problem, but only for you (or other devs), so prevent giving that to the attackers and choose generic information.
+  - **Do not expose tracebacks:** For security, avoid telling the problem as other can take advantage of it. But do not get it wrong, you will need the full log message to understand how to solve the problem, but only for you (or other devs), so prevent giving that to the attackers and choose generic information.
 
-    - **Avoid empty except blocks:** Yeah... nothing of that ```pass```on exception until you come with that idea. As in this case, being too defensive can be also a problem.
+  - **Avoid empty except blocks:** Yeah... nothing of that ```pass``` on exception until you come with that idea. As in this case, being too defensive can be also a problem.
 
-    So, prefer more specific exception management (not to catch all with ```Exception```) and do some actual error handling on the ```except```block.
+    So, prefer more specific exception management (not to catch all with ```Exception```) and do some actual error handling on the ```except``` block.
 
-    - **Include the original exceptions:** Do not omit information or even change it later. If you solved something, do not remove the original exception management and also keep the information or case that led to that situation.
+  - **Include the original exceptions:** Do not omit information or even change it later. If you solved something, do not remove the original exception management and also keep the information or case that led to that situation.
 
-    This can refer to the usage of ```raise``` to revive that case.
+    This can refer to the usage of ```raise ... from ...``` to chain the original exception.
 
     ~~~Python
     class InternalMissingValueError(Exception):
@@ -131,13 +131,15 @@ The idea is to gracefully respond to expected error in an attempt to either cont
         Missing value on the domain
         """
 
-    def  retribute_data(array, idx)
+    def retribute_data(array, idx):
         try:
             return array[idx]
-        except ValueError as e:
+        except IndexError as e:
             raise InternalMissingValueError("Missing") from e
     ~~~
 
+
+> **Note:** This module was left partially covered when the repository was archived (Design by Contract and Defensive Programming / error handling). The remaining topics of the chapter (assertions, separation of concerns, DRY/YAGNI/KIS, composition vs inheritance, etc.) are not included.
 
 ## Additional resources
 
